@@ -1,0 +1,23 @@
+name: Build dylib
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build RbxMenu.dylib
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          lipo -info RbxMenu.dylib
+
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: RbxMenu-dylib
+          path: RbxMenu.dylib
